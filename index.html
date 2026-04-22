@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Low Profile • Cloud VPN</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+      background: #0b0e14;
+      min-height: 100vh;
+      color: #eef2fb;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .bg-mesh {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 10% 20%, #0a1a2f, #03070e 90%);
+      z-index: -2;
+    }
+
+    .bg-glow {
+      position: fixed;
+      top: -20vh;
+      right: -10vw;
+      width: 70vw;
+      height: 70vh;
+      background: radial-gradient(circle, rgba(0, 150, 255, 0.12) 0%, transparent 70%);
+      z-index: -1;
+      filter: blur(80px);
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.2rem 2.5rem;
+      background: rgba(8, 15, 26, 0.85);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(0, 180, 255, 0.25);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+    }
+
+    .logo-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-icon {
+      font-size: 2.2rem;
+      color: #0099ff;
+      filter: drop-shadow(0 0 10px #0099ff66);
+    }
+
+    .logo-text {
+      font-weight: 700;
+      font-size: 1.9rem;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, #ffffff 0%, #7fc4ff 80%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .logo-accent {
+      color: #0099ff;
+      font-weight: 300;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1300px;
+      margin: 2rem auto;
+      padding: 0 2rem;
+      width: 100%;
+      flex: 1;
+    }
+
+    /* Hero Card */
+    .hero-card {
+      background: rgba(6, 16, 30, 0.75);
+      backdrop-filter: blur(16px);
+      border: 1px solid #1e3f60;
+      border-radius: 32px;
+      padding: 2rem 2.5rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 25px 40px -10px #00000080;
+    }
+
+    h1 {
+      font-weight: 500;
+      font-size: 2.4rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .subhead {
+      color: #a3c6ff;
+      font-size: 1.1rem;
+      margin: 0.5rem 0 1.5rem;
+      border-left: 4px solid #1e90ff;
+      padding-left: 1.2rem;
+    }
+
+    /* Pastas */
+    .folders-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 2rem;
+    }
+
+    .folder-card {
+      background: rgba(6, 18, 33, 0.65);
+      backdrop-filter: blur(14px);
+      border: 1px solid #1e3e5c;
+      border-radius: 28px;
+      padding: 1.8rem;
+      box-shadow: 0 12px 28px #00000060;
+    }
+
+    .folder-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 1.8rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid #1e4a6e;
+    }
+
+    .folder-header i {
+      font-size: 2rem;
+      color: #0099ff;
+      background: #0a1e30;
+      padding: 12px;
+      border-radius: 18px;
+    }
+
+    .folder-header h2 {
+      font-weight: 400;
+      font-size: 1.8rem;
+      color: #e3f0ff;
+    }
+
+    .file-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .file-item {
+      background: #0b1b2c;
+      border: 1px solid #1d405b;
+      border-radius: 20px;
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      backdrop-filter: blur(4px);
+    }
+
+    .file-info {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .file-icon {
+      background: #003153;
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #7fc4ff;
+      font-size: 1.5rem;
+    }
+
+    .file-name {
+      font-weight: 500;
+    }
+
+    .download-btn {
+      background: #0088cc;
+      border: none;
+      color: white;
+      padding: 0.7rem 1.5rem;
+      border-radius: 40px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: 0.15s;
+      box-shadow: 0 4px 10px #00000055;
+    }
+
+    .download-btn:hover {
+      background: #00a1e4;
+      transform: scale(1.02);
+    }
+
+    /* Loading Overlay */
+    .loading-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+    }
+
+    .loading-card {
+      background: #0d1f33;
+      border: 1px solid #1e4f7a;
+      padding: 2.5rem;
+      border-radius: 28px;
+      width: 350px;
+      text-align: center;
+      box-shadow: 0 25px 50px #000000aa;
+    }
+
+    .spinner {
+      width: 60px;
+      height: 60px;
+      border: 5px solid #1a3a5c;
+      border-top: 5px solid #00aaff;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin: 0 auto 20px;
+    }
+
+    .progress-track {
+      height: 10px;
+      background: #0a1727;
+      margin-top: 20px;
+      border-radius: 10px;
+      border: 1px solid #1e4f7a;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #0066cc, #00aaff);
+      border-radius: 10px;
+      transition: width 0.1s;
+    }
+
+    #loadingPercent {
+      margin-top: 10px;
+      color: #aad0ff;
+      font-weight: 600;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .step-badge {
+      background: #0e2840;
+      padding: 6px 14px;
+      border-radius: 30px;
+      color: #ffd966;
+      font-weight: 600;
+      font-size: 0.9rem;
+      border: 1px solid #b8860b55;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-right: 12px;
+    }
+
+    /* Responsivo */
+    @media (max-width: 800px) {
+      .folders-grid { grid-template-columns: 1fr; }
+      header { flex-direction: column; gap: 15px; }
+    }
+
+    .footer-note {
+      margin-top: 2rem;
+      text-align: center;
+      color: #5e85a8;
+    }
+  </style>
+</head>
+<body>
+<div class="bg-mesh"></div>
+<div class="bg-glow"></div>
+
+<!-- Loading Overlay -->
+<div class="loading-overlay" id="loadingOverlay">
+  <div class="loading-card">
+    <div class="spinner"></div>
+    <h3 id="loadingTitle" style="color: #b0e0ff; margin-bottom: 8px;">A preparar...</h3>
+    <p id="loadingSubtitle" style="color: #8fb4db;">Aguarde</p>
+    <div class="progress-track">
+      <div class="progress-bar" id="loadingBar"></div>
+    </div>
+    <p id="loadingPercent">0%</p>
+  </div>
+</div>
+
+<header>
+  <div class="logo-wrapper">
+    <i class="fas fa-cloud-upload-alt logo-icon"></i>
+    <span class="logo-text">LOW<span class="logo-accent">|PROFILE</span></span>
+  </div>
+  <div style="display: flex; gap: 15px;">
+    <div style="background: #0e1f33; padding: 8px 18px; border-radius: 40px; border: 1px solid #1e4f7a; font-size: 0.9rem; color: #aad0ff;">
+      <i class="fas fa-shield-alt"></i> VPN Premium
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <div class="hero-card">
+    <h1><i class="fas fa-shield-virus"></i> Arquivos VPN</h1>
+    <div class="subhead">Download em 3 etapas • Configurações premium</div>
+  </div>
+
+  <div class="folders-grid">
+    <!-- Pasta Dark Tunnel -->
+    <div class="folder-card">
+      <div class="folder-header">
+        <i class="fas fa-mask"></i>
+        <h2>Dark Tunnel</h2>
+      </div>
+      <div class="file-list" id="darkTunnelList"></div>
+    </div>
+
+    <!-- Pasta HTTP Custom -->
+    <div class="folder-card">
+      <div class="folder-header">
+        <i class="fas fa-code"></i>
+        <h2>HTTP Custom</h2>
+      </div>
+      <div class="file-list" id="httpCustomList"></div>
+    </div>
+  </div>
+  
+  <div class="footer-note">
+    <i class="fas fa-lock"></i> Downloads seguros • Sistema de 3 etapas
+  </div>
+</div>
+
+<script>
+  // 🔥 LINK DO ANÚNCIO
+  const AD_LINK = "https://www.profitablecpmratenetwork.com/ighkfugec?key=015f676b4e8c06c32add174c8bf90489";
+
+  // 📁 ARQUIVOS REAIS COM LINKS DO GOOGLE DRIVE
+  const files = [
+    { 
+      nome: 'Dark Tunnel', 
+      url: 'https://drive.google.com/uc?export=download&id=1vMBGUYQwyuEGZrxPGIuq5wSsjkEL1k3u',
+      pasta: 'dark'
+    },
+    { 
+      nome: 'HTTP Custom', 
+      url: 'https://drive.google.com/uc?export=download&id=103YLXamSqu52WItgJyCrGVfhPlk_rcl_',
+      pasta: 'http'
+    }
+  ];
+
+  // Estado das etapas por arquivo
+  let stepState = {};
+
+  // Renderizar pastas
+  function render() {
+    const darkList = document.getElementById('darkTunnelList');
+    const httpList = document.getElementById('httpCustomList');
+    
+    darkList.innerHTML = '';
+    httpList.innerHTML = '';
+
+    files.forEach((file, index) => {
+      const div = document.createElement('div');
+      div.className = 'file-item';
+      
+      const icon = file.pasta === 'dark' ? 'fa-mask' : 'fa-code';
+      
+      // Mostra a etapa atual
+      const currentStep = stepState[index] || 0;
+      const stepText = currentStep === 0 ? 'Etapa 1/3' : currentStep === 1 ? 'Etapa 2/3' : 'Etapa 3/3';
+      
+      div.innerHTML = `
+        <div class="file-info">
+          <div class="file-icon"><i class="fas ${icon}"></i></div>
+          <div class="file-name">${file.nome}</div>
+        </div>
+        <div style="display: flex; align-items: center;">
+          ${currentStep > 0 ? `<span class="step-badge"><i class="fas fa-hourglass-half"></i> ${stepText}</span>` : ''}
+          <button class="download-btn" onclick="handleDownload(${index})">
+            <i class="fas fa-download"></i> ${currentStep === 0 ? 'Baixar' : 'Continuar'}
+          </button>
+        </div>
+      `;
+      
+      if (file.pasta === 'dark') {
+        darkList.appendChild(div);
+      } else {
+        httpList.appendChild(div);
+      }
+    });
+  }
+
+  // Loading com barra de progresso
+  function showLoading(title, subtitle, time) {
+    return new Promise(resolve => {
+      const overlay = document.getElementById('loadingOverlay');
+      const bar = document.getElementById('loadingBar');
+      const percent = document.getElementById('loadingPercent');
+      
+      document.getElementById('loadingTitle').innerText = title;
+      document.getElementById('loadingSubtitle').innerText = subtitle;
+      
+      overlay.style.display = 'flex';
+      
+      let start = Date.now();
+      
+      function animate() {
+        let p = Math.min(100, ((Date.now() - start) / time) * 100);
+        bar.style.width = p + "%";
+        percent.innerText = Math.floor(p) + "%";
+        
+        if (p < 100) {
+          requestAnimationFrame(animate);
+        } else {
+          setTimeout(() => {
+            overlay.style.display = 'none';
+            resolve();
+          }, 300);
+        }
+      }
+      
+      animate();
+    });
+  }
+
+  // Sistema de 3 etapas com anúncio
+  async function handleDownload(index) {
+    if (!stepState[index]) stepState[index] = 0;
+    
+    // ETAPA 1
+    if (stepState[index] === 0) {
+      window.open(AD_LINK, "_blank");
+      await showLoading("Etapa 1/3", "A preparar configuração...", 2000);
+      stepState[index]++;
+      render();
+      return;
+    }
+    
+    // ETAPA 2
+    if (stepState[index] === 1) {
+      window.open(AD_LINK, "_blank");
+      await showLoading("Etapa 2/3", "A processar servidor...", 2300);
+      stepState[index]++;
+      render();
+      return;
+    }
+    
+    // ETAPA 3 - Download final
+    if (stepState[index] === 2) {
+      window.open(AD_LINK, "_blank");
+      await showLoading("Etapa 3/3", "Finalizando download...", 2500);
+      
+      // Download real do arquivo
+      const file = files[index];
+      const a = document.createElement('a');
+      a.href = file.url;
+      a.download = file.nome;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      
+      // Reset do estado
+      stepState[index] = 0;
+      render();
+    }
+  }
+
+  // Inicializar
+  render();
+</script>
+</body>
+</html>
